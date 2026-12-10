@@ -1,0 +1,132 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Vertical Text Layout clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the pinned UAX #50 revision 35. Numbers and headings only. Summary, Status, Contents, the title headings, and Acknowledgments are not leaves. The extractor id values is section 3.2. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uts50:Clause-unicode-vertical-text-layout a cov:Clause ;
+    cov:clauseNumber "unicode-vertical-text-layout" ;
+    cov:clauseTitle "Unicode Vertical Text Layout" ;
+    cov:isLeaf false ;
+    cov:isNormative true .
+
+uts50:Clause-3-the-vertical-orientation-property-vo a cov:Clause ;
+    cov:clauseNumber "3-the-vertical-orientation-property-vo" ;
+    cov:clauseTitle "3 The Vertical_Orientation Property (vo)" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-values a cov:Clause ;
+    cov:clauseNumber "values" ;
+    cov:clauseTitle "3.2 Scope of the Property" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause uts50:Clause-3-the-vertical-orientation-property-vo .
+
+uts50:Clause-modifications a cov:Clause ;
+    cov:clauseNumber "modifications" ;
+    cov:clauseTitle "Modifications" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-1-overview-and-scope a cov:Clause ;
+    cov:clauseNumber "1-overview-and-scope" ;
+    cov:clauseTitle "1 Overview and Scope" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-2-conformance a cov:Clause ;
+    cov:clauseNumber "2-conformance" ;
+    cov:clauseTitle "2 Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-3-1-property-values a cov:Clause ;
+    cov:clauseNumber "3-1-property-values" ;
+    cov:clauseTitle "3.1 Property Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts50:Clause-3-the-vertical-orientation-property-vo .
+
+uts50:Clause-3-2-1-grapheme-clusters a cov:Clause ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" ;
+    cov:clauseTitle "3.2.1 Grapheme Clusters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:parentClause uts50:Clause-values .
+
+uts50:Clause-3-2-2-squared-katakana-and-ideographic-words a cov:Clause ;
+    cov:clauseNumber "3-2-2-squared-katakana-and-ideographic-words" ;
+    cov:clauseTitle "3.2.2 Squared Katakana and Ideographic Words" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:parentClause uts50:Clause-values .
+
+uts50:Clause-3-2-3-right-to-left-scripts a cov:Clause ;
+    cov:clauseNumber "3-2-3-right-to-left-scripts" ;
+    cov:clauseTitle "3.2.3 Right-to-Left Scripts" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:parentClause uts50:Clause-values .
+
+uts50:Clause-3-2-4-quotation-marks a cov:Clause ;
+    cov:clauseNumber "3-2-4-quotation-marks" ;
+    cov:clauseTitle "3.2.4 Quotation Marks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:parentClause uts50:Clause-values .
+
+uts50:Clause-3-3-vertical-glyphs-in-the-code-charts a cov:Clause ;
+    cov:clauseNumber "3-3-vertical-glyphs-in-the-code-charts" ;
+    cov:clauseTitle "3.3 Vertical Glyphs in the Code Charts" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts50:Clause-3-the-vertical-orientation-property-vo .
+
+uts50:Clause-4-glyphs-changes-for-vertical-orientation a cov:Clause ;
+    cov:clauseNumber "4-glyphs-changes-for-vertical-orientation" ;
+    cov:clauseTitle "4 Glyphs Changes for Vertical Orientation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-5-data-file a cov:Clause ;
+    cov:clauseNumber "5-data-file" ;
+    cov:clauseTitle "5 Data File" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause uts50:Clause-unicode-vertical-text-layout .
+
+uts50:Clause-revision-35 a cov:Clause ;
+    cov:clauseNumber "revision-35" ;
+    cov:clauseTitle "Revision 35" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:parentClause uts50:Clause-modifications .

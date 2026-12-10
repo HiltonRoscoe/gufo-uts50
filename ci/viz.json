@@ -1,0 +1,10 @@
+{
+  "title": "Unicode Vertical Text Layout",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "orientation": "orientation.ttl",
+    "scope": "scope.ttl",
+    "conformance": "conformance.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

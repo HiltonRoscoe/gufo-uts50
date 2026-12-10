@@ -1,0 +1,21 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2. The spine does not import this module. This module does not import
+# https://hiltonroscoe.com/ns/gufo/uax29#. Bookkeeping stays out of the reasoner.
+<https://hiltonroscoe.com/ns/gufo/uts50#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout citation records"@en ;
+    rdfs:comment "UAX #29 is cited as a possible grapheme-cluster definition. The bibliographic entry names a latest locator and a Version 18.0 file. The modeled edition is one dated revision. Not an import and not a subclass."@en .
+
+uts50:uax29 a markup:ReferencedPublication ;
+    rdfs:label "UAX #29 as cited for grapheme clusters"@en ;
+    rdfs:comment "Section 3.2.1 allows either the legacy or the extended grapheme cluster defined in UAX #29. T2."@en ;
+    cit:citedEdition "Unicode Standard Annex #29: Unicode Text Segmentation, latest version https://www.unicode.org/reports/tr29/, and Version 18.0 https://www.unicode.org/reports/tr29/tr29-49.html" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax29#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#> cit:modeledEdition "UAX #29 revision 49, 2026-09-01, Unicode 18.0.0" .

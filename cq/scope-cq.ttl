@@ -1,0 +1,70 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#scope-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Vertical Text Layout scope questions"@en ;
+    rdfs:comment "Cluster orientation, squared words, right-to-left layout, and quotation marks. Negatives are inconsistency probes or asserted disjointness."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-either-definition> a cq:Question ;
+    cq:id "either-cluster-definition" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts50: <https://hiltonroscoe.com/ns/gufo/uts50#>
+        ASK {
+            uts50:sampleEitherDefinition uts50:permitsDefinition uts50:legacyClusterDefinition .
+            uts50:sampleEitherDefinition uts50:permitsDefinition uts50:extendedClusterDefinition .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-enclosing-upright> a cq:Question ;
+    cq:id "enclosing-cluster-is-upright" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts50: <https://hiltonroscoe.com/ns/gufo/uts50#>
+        ASK { uts50:sampleEnclosing uts50:clusterOrientation uts50:upright . }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-enclosing-not-rotated> a cq:Question ;
+    cq:id "enclosing-cluster-is-not-rotated" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uts50:clusterOrientation a owl:ObjectProperty .
+uts50:sampleEnclosing uts50:clusterOrientation uts50:rotated .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-extended-only> a cq:Question ;
+    cq:id "extended-only-is-not-an-orientation-cluster" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:OrientationCluster ;
+    cq:right uts50:ExtendedOnlyDefault .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-squared-not-value> a cq:Question ;
+    cq:id "squared-word-is-not-a-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:SquaredWord ;
+    cq:right uts50:VerticalOrientationValue .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-rtl-not-value> a cq:Question ;
+    cq:id "right-to-left-layout-is-not-a-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:RightToLeftLayout ;
+    cq:right uts50:VerticalOrientationValue .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-quote-not-value> a cq:Question ;
+    cq:id "quotation-mark-is-not-a-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:FullwidthQuotationMark ;
+    cq:right uts50:VerticalOrientationValue .

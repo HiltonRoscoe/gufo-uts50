@@ -1,0 +1,25 @@
+FILE references/tr50-35.html
+SECTIONS
+unicode-reg-standard-annex-50		 Unicode&reg; Standard Annex #50         
+unicode-vertical-text-layout		Unicode Vertical Text Layout
+summary	unicode-vertical-text-layout	Summary
+status	unicode-vertical-text-layout	Status
+contents	unicode-vertical-text-layout	Contents
+1-overview-and-scope	unicode-vertical-text-layout	1  Overview and Scope 
+2-conformance	unicode-vertical-text-layout	2  Conformance 
+3-the-vertical-orientation-property-vo	unicode-vertical-text-layout	3  The Vertical_Orientation Property (vo) 
+3-1-property-values	3-the-vertical-orientation-property-vo	3.1  Property Values 
+values	3-the-vertical-orientation-property-vo	3.2  Scope of the Property 
+3-2-1-grapheme-clusters	values	3.2.1  Grapheme Clusters 
+3-2-2-squared-katakana-and-ideographic-words	values	3.2.2  Squared Katakana and Ideographic Words 
+3-2-3-right-to-left-scripts	values	3.2.3  Right-to-Left Scripts 
+3-2-4-quotation-marks	values	3.2.4  Quotation Marks 
+3-3-vertical-glyphs-in-the-code-charts	3-the-vertical-orientation-property-vo	3.3  Vertical Glyphs in the Code Charts 
+4-glyphs-changes-for-vertical-orientation	unicode-vertical-text-layout	4  Glyphs Changes for Vertical Orientation 
+5-data-file	unicode-vertical-text-layout	5  Data File 
+acknowledgments	unicode-vertical-text-layout	 Acknowledgments 
+references	unicode-vertical-text-layout	 References 
+modifications	unicode-vertical-text-layout	 Modifications 
+revision-35	modifications	Revision 35
+PRODUCTIONS
+PROVISIONS

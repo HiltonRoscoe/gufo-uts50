@@ -1,0 +1,86 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout spine"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct. The same rows are in
+        docs/clause-map.md.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that namespace.
+
+        This annex. Unicode Standard Annex #50, Unicode Vertical Text Layout,
+        revision 35, dated 2026-07-31, Unicode 18.0.0.
+        The pin is references/tr50-35.html.
+        The undated latest URL is not the pin. The previous revision, tr50-33, is not the pin.
+        No corrigendum of revision 35 is pinned.
+        The pinned text calls this document a Unicode Standard Annex.
+        It defines an informative character property. It does not define a formal language,
+        so the annex individual is not a markup:HostSpecification.
+        uts50:annex50 is markup:NormativePublication.
+
+        UAX #41. The references section points at revision 38,
+        https://www.unicode.org/reports/tr41/tr41-38.html, dated 2026-10-01, Unicode 18.0.0.
+        formalize-everything records that normative edge as the undated
+        https://www.unicode.org/reports/tr41/. The pin resolves it to revision 38.
+        gufo-uax41 models that same revision, date, and Unicode version.
+        T4. The annex names the bibliography and has no catalog-key construct.
+        uts50:uax41 is markup:ReferencedPublication. Not an import.
+        No class of that bibliography is declared here.
+
+        The Unicode Standard. The UAX #41 revision 38 entry names a latest locator
+        and Version 18.0, https://www.unicode.org/versions/Unicode18.0/.
+        T4. gufo-unicode-core has no ontology. Not an import. No character class.
+
+        The Unicode Character Database, and UAX #44 for its documentation.
+        The UAX #41 entry names https://www.unicode.org/ucd/ and, for UAX #44,
+        a latest locator and Version 18.0, https://www.unicode.org/reports/tr44/tr44-38.html.
+        T4. gufo-uax44 has no ontology. Not an import. No character class.
+
+        Data50, the Vertical_Orientation assignment file. The UAX #41 entry names
+        a latest locator and Version 18.0,
+        https://www.unicode.org/Public/18.0.0/ucd/VerticalOrientation.txt.
+        T4. No ontology. Not an import. The code-point map is not declared here.
+
+        UAX #29. The UAX #41 revision 38 entry names a latest locator and Version 18.0,
+        https://www.unicode.org/reports/tr29/tr29-49.html.
+        gufo-uax29 models revision 49, 2026-09-01, Unicode 18.0.0.
+        T2. The cited entry is not that one dated edition: it also names the latest locator.
+        Citation record in ontology/references.ttl. This spine does not import
+        https://hiltonroscoe.com/ns/gufo/uax29# and does not import
+        https://hiltonroscoe.com/ns/gufo/citation#.
+        This owner axiom is false of the orientation unit: the extended grapheme
+        cluster is the default mechanism and the legacy grapheme cluster is only
+        a declared profile. This annex allows either and does not rank one as the
+        default orientation unit. markup:alignsWith is in ontology/alignment.ttl.
+
+        T1 matches nothing. Grove, XDM, functions, and serialization are not this annex.
+
+        Follow gufo-harness/docs/gufo-use-rules.md. Do not paste specification text.
+        uts50:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+dcterms:license a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+uts50:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

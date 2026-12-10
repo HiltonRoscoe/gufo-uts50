@@ -1,0 +1,16 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#alignment-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#alignment> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout alignment examples"@en ;
+    rdfs:comment "One orientation cluster permits both cluster definitions. It is not classified as a grapheme-cluster variant, because that ontology is not imported."@en .
+
+uts50:sampleEitherDefinition a uts50:OrientationCluster , uts50:FirstCharacterCluster , gufo:AbstractIndividual ;
+    rdfs:label "sample cluster under either definition"@en ;
+    rdfs:comment "A cluster for which both the legacy and the extended definition are allowed. Its first character's value is U."@en ;
+    uts50:clusterOrientation uts50:upright ;
+    uts50:permitsDefinition uts50:legacyClusterDefinition , uts50:extendedClusterDefinition .

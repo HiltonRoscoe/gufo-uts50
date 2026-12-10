@@ -1,0 +1,35 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout spine examples"@en ;
+    rdfs:comment """
+        Phase 1 individuals. No domain class.
+        UAX #29 is the T2 record in ontology/references.ttl, not an individual here.
+        This module does not import UAX #41, the Unicode Standard, the character
+        database, or the assignment file.
+    """@en .
+
+uts50:annex50 a markup:NormativePublication ;
+    rdfs:label "UAX #50 revision 35"@en ;
+    rdfs:comment "Unicode Standard Annex #50, Unicode Vertical Text Layout, revision 35, dated 2026-07-31, Unicode 18.0.0. This is the pinned edition. The undated latest URL is not this edition. The annex states an informative property and no formal language, so it is not a host specification."@en .
+
+uts50:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41 revision 38"@en ;
+    rdfs:comment "Unicode Standard Annex #41, Common References for Unicode Standard Annexes, revision 38, dated 2026-10-01, Unicode 18.0.0, https://www.unicode.org/reports/tr41/tr41-38.html. The references section of the pin points at this file. T4: same modeled edition, and this annex has no catalog-key construct. Not an import."@en .
+
+uts50:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0"@en ;
+    rdfs:comment "The UAX #41 revision 38 entry names a latest locator and Version 18.0, https://www.unicode.org/versions/Unicode18.0/. Section 2 points at that standard for the meaning of an informative property. T4: no ontology. Not an import."@en .
+
+uts50:characterDatabase a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database and UAX #44"@en ;
+    rdfs:comment "The UAX #41 revision 38 entry names the character database and, for its documentation, UAX #44 with a latest locator and Version 18.0, https://www.unicode.org/reports/tr44/tr44-38.html. T4: no ontology. Not an import. No character class."@en .
+
+uts50:verticalOrientationFile a markup:ReferencedPublication ;
+    rdfs:label "VerticalOrientation.txt for Unicode 18.0.0"@en ;
+    rdfs:comment "The UAX #41 revision 38 Data50 entry names a latest locator and Version 18.0, https://www.unicode.org/Public/18.0.0/ucd/VerticalOrientation.txt. T4: no ontology. The code-point map is not an axiom of this ontology."@en .

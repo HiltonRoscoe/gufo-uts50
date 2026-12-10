@@ -1,0 +1,28 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#scope-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#scope> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout scope examples"@en ;
+    rdfs:comment "One enclosing-mark cluster is upright. One other cluster takes the first character's rotated value. A squared word, a right-to-left layout, and one quotation mark are not vo values."@en .
+
+uts50:sampleEnclosing a uts50:EnclosingMarkCluster , gufo:AbstractIndividual ;
+    rdfs:label "sample enclosing-mark cluster"@en ;
+    rdfs:comment "A cluster that contains an enclosing combining mark. Its orientation is U."@en ;
+    uts50:clusterOrientation uts50:upright .
+
+uts50:sampleFirst a uts50:FirstCharacterCluster , gufo:AbstractIndividual ;
+    rdfs:label "sample first-character cluster"@en ;
+    rdfs:comment "A cluster with no enclosing mark whose first character's vo value is R."@en ;
+    uts50:clusterOrientation uts50:rotated .
+
+uts50:sampleSquared a uts50:SquaredWord , gufo:AbstractIndividual ;
+    rdfs:label "sample squared word"@en ;
+    rdfs:comment "A compatibility squared word identified by Tu. It is not the value Tu."@en .
+
+uts50:sampleRightToLeft a uts50:RightToLeftLayout , gufo:AbstractIndividual ;
+    rdfs:label "sample right-to-left vertical layout"@en ;
+    rdfs:comment "Vertical layout of a right-to-left script. This annex states no vo rule for it."@en .

@@ -1,0 +1,175 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# UAX #29 is T2. This module does not owl:imports
+# https://hiltonroscoe.com/ns/gufo/uax29#.
+# This owner axiom is false: the extended grapheme cluster is the default
+# mechanism, and the legacy grapheme cluster is only a declared profile.
+# This annex allows either definition and does not rank one as the default
+# orientation unit. The classes are not in a subclass relation.
+# markup:alignsWith is stated only in ontology/alignment.ttl.
+<https://hiltonroscoe.com/ns/gufo/uts50#scope> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout property scope"@en ;
+    rdfs:comment """
+        Phase 3. Orientation is applied to a cluster. An enclosing mark forces
+        the upright value. A squared word is identified by Tu and is not itself
+        a vo value. Right-to-left vertical layout is unspecified. Four
+        fullwidth quotation marks take their vertical glyph from the font.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Cluster orientation. Not a UAX #29 grapheme-cluster variant.
+# ---------------------------------------------------------------------------
+
+uts50:ClusterDefinition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "cluster definition"@en ;
+    skos:definition "One of the two grapheme-cluster definitions this annex allows an implementation to apply."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Legacy and extended are both allowed. Neither is ranked as the default orientation unit."@en ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uts50:legacyClusterDefinition uts50:extendedClusterDefinition ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uts50:legacyClusterDefinition uts50:extendedClusterDefinition ) .
+
+uts50:legacyClusterDefinition a uts50:ClusterDefinition , gufo:AbstractIndividual ;
+    rdfs:label "legacy cluster definition"@en ;
+    rdfs:comment "The legacy grapheme cluster, allowed here as a possible orientation unit. This annex does not call it a mere profile of the extended definition."@en .
+
+uts50:extendedClusterDefinition a uts50:ClusterDefinition , gufo:AbstractIndividual ;
+    rdfs:label "extended cluster definition"@en ;
+    rdfs:comment "The extended grapheme cluster, allowed here as a possible orientation unit. This annex does not call it the default orientation unit."@en .
+
+uts50:OrientationCluster a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:permitsDefinition ; owl:hasValue uts50:legacyClusterDefinition ] ,
+        [ a owl:Restriction ; owl:onProperty uts50:permitsDefinition ; owl:hasValue uts50:extendedClusterDefinition ] ;
+    rdfs:label "orientation cluster"@en ;
+    skos:definition "The run of text to which one vo value is applied. A base and its combining marks do not take different orientations."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of this class: the extended grapheme cluster is the default mechanism and the legacy grapheme cluster is only a declared profile. Either definition is permitted. The class is not a subclass of a grapheme-cluster variant."@en ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( uts50:FirstCharacterCluster uts50:EnclosingMarkCluster ) ] ;
+    owl:disjointWith uts50:ExtendedOnlyDefault .
+
+uts50:ExtendedOnlyDefault a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "extended-only default"@en ;
+    skos:definition "A rule that the extended grapheme cluster is the only orientation unit and the legacy definition is only a profile."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This annex does not state that rule."@en ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" .
+
+uts50:permitsDefinition a owl:ObjectProperty ;
+    rdfs:label "permits definition"@en ;
+    skos:definition "Relates an orientation cluster to a cluster definition the annex allows for it."@en ;
+    rdfs:domain uts50:OrientationCluster ;
+    rdfs:range uts50:ClusterDefinition .
+
+uts50:clusterOrientation a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "cluster orientation"@en ;
+    skos:definition "Relates an orientation cluster to the one vo value applied to the whole cluster."@en ;
+    rdfs:domain uts50:OrientationCluster ;
+    rdfs:range uts50:VerticalOrientationValue .
+
+uts50:FirstCharacterCluster a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts50:OrientationCluster , gufo:AbstractIndividual ;
+    rdfs:label "first-character cluster"@en ;
+    skos:definition "An orientation cluster whose vo value is the vo value of its first character."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This is the rule when the cluster has no enclosing combining mark."@en ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" ;
+    owl:disjointWith uts50:EnclosingMarkCluster .
+
+uts50:EnclosingMarkCluster a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts50:OrientationCluster , gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:clusterOrientation ; owl:hasValue uts50:upright ] ;
+    rdfs:label "enclosing-mark cluster"@en ;
+    skos:definition "An orientation cluster that contains an enclosing combining mark and therefore takes the upright value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The enclosing mark overrides the first character. The value is U, not R, Tu, or Tr."@en ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" .
+
+# ---------------------------------------------------------------------------
+# Squared words, right-to-left scripts, quotation marks
+# ---------------------------------------------------------------------------
+
+uts50:SquaredWord a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:identifiedByValue ; owl:hasValue uts50:transformedUpright ] ;
+    rdfs:label "squared word"@en ;
+    skos:definition "A katakana word or ideographic sequence set as one glyph inside the em-box, with a different arrangement in vertical text."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Tu identifies the compatibility characters that need both arrangements. A squared word is not itself a vo value, and not every Tu character is a squared word."@en ;
+    cov:clauseNumber "3-2-2-squared-katakana-and-ideographic-words" ;
+    owl:disjointWith uts50:VerticalOrientationValue .
+
+uts50:identifiedByValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "identified by value"@en ;
+    skos:definition "Relates a squared word to the vo value that marks the compatibility characters with separate horizontal and vertical glyphs."@en ;
+    rdfs:domain uts50:SquaredWord ;
+    rdfs:range uts50:DistinctGlyphValue .
+
+uts50:RightToLeftLayout a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "right-to-left vertical layout"@en ;
+    skos:definition "Vertical layout of a right-to-left script, for which this annex states no orientation rule."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Arabic and Chorasmian are examples of the gap. The gap is not a fifth vo value."@en ;
+    cov:clauseNumber "3-2-3-right-to-left-scripts" ;
+    owl:disjointWith uts50:VerticalOrientationValue .
+
+uts50:FullwidthQuotationMark a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:verticalGlyphChoice ; owl:hasValue uts50:fontVerticalAlternates ] ;
+    rdfs:label "fullwidth quotation mark"@en ;
+    skos:definition "One of the four quotation marks whose fullwidth vertical glyph is chosen by the font."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The annex names four marks. It does not fix the vertical glyph. A mark is not a vo value."@en ;
+    cov:clauseNumber "3-2-4-quotation-marks" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        uts50:leftSingleQuotationMark uts50:rightSingleQuotationMark
+        uts50:leftDoubleQuotationMark uts50:rightDoubleQuotationMark ) ] ;
+    owl:disjointWith uts50:VerticalOrientationValue .
+
+uts50:verticalGlyphChoice a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "vertical glyph choice"@en ;
+    skos:definition "Relates a fullwidth quotation mark to the authority that picks its vertical glyph."@en ;
+    rdfs:domain uts50:FullwidthQuotationMark ;
+    rdfs:range uts50:FontGlyphChoice .
+
+uts50:FontGlyphChoice a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "font glyph choice"@en ;
+    skos:definition "A font table, such as a vertical-alternates feature, that decides whether a glyph is rotated or replaced."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The annex leaves this choice to the font."@en ;
+    cov:clauseNumber "3-2-4-quotation-marks" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uts50:fontVerticalAlternates ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uts50:leftSingleQuotationMark uts50:rightSingleQuotationMark
+        uts50:leftDoubleQuotationMark uts50:rightDoubleQuotationMark ) .
+
+uts50:leftSingleQuotationMark a uts50:FullwidthQuotationMark , gufo:AbstractIndividual ;
+    rdfs:label "left single quotation mark"@en ;
+    rdfs:comment "U+2018. When a fullwidth glyph is used, the vertical glyph is the font's choice."@en .
+
+uts50:rightSingleQuotationMark a uts50:FullwidthQuotationMark , gufo:AbstractIndividual ;
+    rdfs:label "right single quotation mark"@en ;
+    rdfs:comment "U+2019. When a fullwidth glyph is used, the vertical glyph is the font's choice."@en .
+
+uts50:leftDoubleQuotationMark a uts50:FullwidthQuotationMark , gufo:AbstractIndividual ;
+    rdfs:label "left double quotation mark"@en ;
+    rdfs:comment "U+201C. When a fullwidth glyph is used, the vertical glyph is the font's choice."@en .
+
+uts50:rightDoubleQuotationMark a uts50:FullwidthQuotationMark , gufo:AbstractIndividual ;
+    rdfs:label "right double quotation mark"@en ;
+    rdfs:comment "U+201D. When a fullwidth glyph is used, the vertical glyph is the font's choice."@en .
+
+uts50:fontVerticalAlternates a uts50:FontGlyphChoice , gufo:AbstractIndividual ;
+    rdfs:label "font vertical alternates"@en ;
+    rdfs:comment "The font's vertical-alternates substitution, which decides the fullwidth quotation glyph."@en .

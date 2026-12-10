@@ -1,0 +1,174 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. gUFO and markup are imported through the spine.
+# The four values are this annex's closed set. No other ontology owns them.
+# U and R use the code-chart glyph. Tu and Tr require a different vertical glyph.
+# Tu's fallback display is the upright chart glyph, and Tu is not U.
+# Tr's fallback display is the rotated chart glyph, and Tr is not R.
+<https://hiltonroscoe.com/ns/gufo/uts50#orientation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout property values"@en ;
+    rdfs:comment """
+        Phase 2. The informative property, the four vo values, the code-chart
+        reference frame, and the glyph distinction between chart glyphs and
+        distinct vertical glyphs. The assignment of those values to code points
+        is not in this module.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The property
+# ---------------------------------------------------------------------------
+
+uts50:InformativeCharacterProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "informative character property"@en ;
+    skos:definition "A character property that supplies a default orientation for interchange when the author has not specified one."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The property does not depend on which font is selected. It is not a formal language."@en ;
+    cov:clauseNumber "1-overview-and-scope" .
+
+uts50:verticalOrientation a uts50:InformativeCharacterProperty , gufo:AbstractIndividual ;
+    rdfs:label "Vertical_Orientation"@en ;
+    rdfs:comment "The vo property. A stable default for interchange. The author, or a higher-level protocol, may choose another orientation."@en .
+
+# ---------------------------------------------------------------------------
+# Four values
+# ---------------------------------------------------------------------------
+
+uts50:VerticalOrientationValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:comparedTo ; owl:hasValue uts50:codeChartAppearance ] ;
+    rdfs:label "vertical orientation value"@en ;
+    skos:definition "One of the four Vertical_Orientation values, each described relative to the code charts."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The set is U, R, Tu, and Tr. There is no fifth value."@en ;
+    cov:clauseNumber "3-1-property-values" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        uts50:upright uts50:rotated uts50:transformedUpright uts50:transformedRotated ) ] .
+
+uts50:ChartGlyphValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts50:VerticalOrientationValue , gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:usesGlyph ; owl:hasValue uts50:codeChartGlyph ] ;
+    rdfs:label "chart-glyph value"@en ;
+    skos:definition "A vo value whose primary display is the code-chart glyph, upright or rotated."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. U and R. Not Tu or Tr."@en ;
+    cov:clauseNumber "3-1-property-values" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uts50:upright uts50:rotated ) ] ;
+    owl:disjointWith uts50:DistinctGlyphValue .
+
+uts50:DistinctGlyphValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uts50:VerticalOrientationValue , gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uts50:usesGlyph ; owl:hasValue uts50:distinctVerticalGlyph ] ;
+    rdfs:label "distinct-glyph value"@en ;
+    skos:definition "A vo value that needs a different glyph in vertical text than the code-chart glyph, with a chart-glyph fallback."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Tu and Tr. The fallback is not the primary glyph, so neither value is U or R."@en ;
+    cov:clauseNumber "4-glyphs-changes-for-vertical-orientation" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uts50:transformedUpright uts50:transformedRotated ) ] .
+
+uts50:comparedTo a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "compared to"@en ;
+    skos:definition "Relates a vo value to the reference frame the annex uses when it says upright or rotated."@en ;
+    rdfs:domain uts50:VerticalOrientationValue ;
+    rdfs:range uts50:CodeChartReference .
+
+uts50:usesGlyph a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses glyph"@en ;
+    skos:definition "Relates a vo value to the kind of glyph that is its primary vertical display."@en ;
+    rdfs:domain uts50:VerticalOrientationValue ;
+    rdfs:range uts50:GlyphKind .
+
+uts50:fallsBackTo a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "falls back to"@en ;
+    skos:definition "Relates a distinct-glyph value to the chart-glyph value used when the distinct vertical glyph is not available."@en ;
+    rdfs:domain uts50:DistinctGlyphValue ;
+    rdfs:range uts50:ChartGlyphValue .
+
+[] a owl:AllDifferent ;
+    owl:members ( uts50:upright uts50:rotated uts50:transformedUpright uts50:transformedRotated ) .
+
+uts50:upright a uts50:ChartGlyphValue , gufo:AbstractIndividual ;
+    rdfs:label "U"@en ;
+    rdfs:comment "Displayed upright, with the same orientation as the code charts."@en ;
+    uts50:comparedTo uts50:codeChartAppearance ;
+    uts50:usesGlyph uts50:codeChartGlyph .
+
+uts50:rotated a uts50:ChartGlyphValue , gufo:AbstractIndividual ;
+    rdfs:label "R"@en ;
+    rdfs:comment "Displayed sideways, rotated 90 degrees clockwise from the code charts."@en ;
+    uts50:comparedTo uts50:codeChartAppearance ;
+    uts50:usesGlyph uts50:codeChartGlyph .
+
+uts50:transformedUpright a uts50:DistinctGlyphValue , gufo:AbstractIndividual ;
+    rdfs:label "Tu"@en ;
+    rdfs:comment "Needs a distinct vertical glyph. The fallback is the code-chart glyph upright. That fallback does not make this value U."@en ;
+    uts50:comparedTo uts50:codeChartAppearance ;
+    uts50:usesGlyph uts50:distinctVerticalGlyph ;
+    uts50:fallsBackTo uts50:upright .
+
+uts50:transformedRotated a uts50:DistinctGlyphValue , gufo:AbstractIndividual ;
+    rdfs:label "Tr"@en ;
+    rdfs:comment "Needs a distinct vertical glyph. The fallback is the code-chart glyph rotated 90 degrees clockwise. That fallback does not make this value R."@en ;
+    uts50:comparedTo uts50:codeChartAppearance ;
+    uts50:usesGlyph uts50:distinctVerticalGlyph ;
+    uts50:fallsBackTo uts50:rotated .
+
+# ---------------------------------------------------------------------------
+# Reference frame and glyph kinds
+# ---------------------------------------------------------------------------
+
+uts50:CodeChartReference a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code-chart reference"@en ;
+    skos:definition "The appearance of a character in the code charts, which is the frame the vo values are compared with."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Orientations in this annex are relative to that frame. A rendering system's stored glyph may differ from the chart, and the property still names the chart."@en ;
+    cov:clauseNumber "3-3-vertical-glyphs-in-the-code-charts" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uts50:codeChartAppearance ) ] .
+
+uts50:codeChartAppearance a uts50:CodeChartReference , gufo:AbstractIndividual ;
+    rdfs:label "code-chart appearance"@en ;
+    rdfs:comment "The orientation shown in the code charts. U matches it. R is 90 degrees clockwise from it."@en .
+
+uts50:GlyphKind a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "glyph kind"@en ;
+    skos:definition "Whether the primary vertical display is the code-chart glyph or a distinct vertical glyph."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Two kinds. The illustrative glyph table is not a requirement that a font supply the distinct glyph."@en ;
+    cov:clauseNumber "4-glyphs-changes-for-vertical-orientation" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uts50:codeChartGlyph uts50:distinctVerticalGlyph ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uts50:codeChartGlyph uts50:distinctVerticalGlyph ) .
+
+uts50:codeChartGlyph a uts50:GlyphKind , gufo:AbstractIndividual ;
+    rdfs:label "code-chart glyph"@en ;
+    rdfs:comment "The glyph that matches the code charts, upright or rotated. U and R use it as the primary display."@en .
+
+uts50:distinctVerticalGlyph a uts50:GlyphKind , gufo:AbstractIndividual ;
+    rdfs:label "distinct vertical glyph"@en ;
+    rdfs:comment "A glyph for vertical text that is not the code-chart glyph. Tu and Tr use it as the primary display."@en .
+
+uts50:GlyphIllustration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "glyph illustration"@en ;
+    skos:definition "An exemplary picture of horizontal and vertical glyphs. It does not require a font to supply those glyphs."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Section 4's table is this kind of illustration."@en ;
+    cov:clauseNumber "4-glyphs-changes-for-vertical-orientation" ;
+    owl:disjointWith uts50:FontSupportRequirement .
+
+uts50:FontSupportRequirement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "font-support requirement"@en ;
+    skos:definition "A requirement that a font supply a particular vertical glyph."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This annex does not impose that requirement. Font developers choose glyphs for the regions they target."@en ;
+    cov:clauseNumber "4-glyphs-changes-for-vertical-orientation" .
+
+uts50:exemplaryGlyphTable a uts50:GlyphIllustration , gufo:AbstractIndividual ;
+    rdfs:label "exemplary vertical-glyph table"@en ;
+    rdfs:comment "The table of representative horizontal and vertical glyphs. Showing a glyph there does not require a font to implement it."@en .
