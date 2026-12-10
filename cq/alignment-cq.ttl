@@ -1,0 +1,23 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#alignment-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Vertical Text Layout alignment questions"@en ;
+    rdfs:comment "The orientation cluster aligns with the grapheme-cluster variant. The alignment is not a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-aligns> a cq:Question ;
+    cq:id "orientation-cluster-aligns-with-grapheme-variant" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts50: <https://hiltonroscoe.com/ns/gufo/uts50#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uts50:OrientationCluster markup:alignsWith <https://hiltonroscoe.com/ns/gufo/uax29#GraphemeClusterVariant> .
+        }
+        """ .

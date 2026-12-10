@@ -1,0 +1,70 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#orientation-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Vertical Text Layout value questions"@en ;
+    rdfs:comment "Positive entailments for the four values. Negatives are inconsistency probes or asserted disjointness."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-four-values> a cq:Question ;
+    cq:id "four-orientation-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    cq:sparql """
+        PREFIX uts50: <https://hiltonroscoe.com/ns/gufo/uts50#>
+        SELECT ?value WHERE {
+            VALUES ?value { uts50:upright uts50:rotated uts50:transformedUpright uts50:transformedRotated }
+            ?value a uts50:VerticalOrientationValue .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-fallbacks> a cq:Question ;
+    cq:id "distinct-glyph-fallbacks" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts50: <https://hiltonroscoe.com/ns/gufo/uts50#>
+        ASK {
+            uts50:transformedUpright uts50:fallsBackTo uts50:upright .
+            uts50:transformedRotated uts50:fallsBackTo uts50:rotated .
+            uts50:upright uts50:comparedTo uts50:codeChartAppearance .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-fifth-value> a cq:Question ;
+    cq:id "fifth-orientation-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uts50:notAValue a uts50:VerticalOrientationValue ;
+    owl:differentFrom uts50:upright, uts50:rotated, uts50:transformedUpright, uts50:transformedRotated .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-tu-not-u> a cq:Question ;
+    cq:id "transformed-upright-is-not-upright" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uts50:transformedUpright owl:sameAs uts50:upright .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-chart-disjoint> a cq:Question ;
+    cq:id "chart-glyph-disjoint-from-distinct-glyph" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:ChartGlyphValue ;
+    cq:right uts50:DistinctGlyphValue .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-illustration-disjoint> a cq:Question ;
+    cq:id "glyph-table-is-not-a-font-requirement" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:GlyphIllustration ;
+    cq:right uts50:FontSupportRequirement .

@@ -1,0 +1,22 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. This module does not owl:imports
+# https://hiltonroscoe.com/ns/gufo/uax29#.
+# This owner axiom is false: the extended grapheme cluster is the default
+# mechanism, and the legacy grapheme cluster is only a declared profile.
+# markup:alignsWith does not imply subclass.
+<https://hiltonroscoe.com/ns/gufo/uts50#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout alignment"@en ;
+    rdfs:comment """
+        The orientation cluster and the grapheme-cluster variant name the same
+        idea under different constraints. The annex allows either the legacy
+        or the extended definition and does not rank the extended definition
+        as the default. The triple is not an import and not a subclass.
+    """@en .
+
+uts50:OrientationCluster markup:alignsWith <https://hiltonroscoe.com/ns/gufo/uax29#GraphemeClusterVariant> .

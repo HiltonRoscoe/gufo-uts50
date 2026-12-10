@@ -1,0 +1,51 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# The property is informative. A higher-level protocol may override it.
+# An override is not a markup:Violation.
+# No owner axiom of markup:Violation is true of an override: an override is
+# not a situation in which a constraint fails.
+# The code-point assignment file is T4 and is not imported.
+<https://hiltonroscoe.com/ns/gufo/uts50#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout conformance"@en ;
+    rdfs:comment """
+        Phase 4. The property is informative. Markup or a layout preference may
+        override the default. That override is not a violation. The annex does
+        not say a character is used only in the property's orientation.
+        The code-point map stays in the Unicode 18.0.0 data file.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+uts50:HigherLevelOverride a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "higher-level override"@en ;
+    skos:definition "An author or application choice that replaces the vo default for a character or for all of its occurrences."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Markup and a layout application's preference are both overrides. An override is not a violation of the property."@en ;
+    cov:clauseNumber "2-conformance" ;
+    owl:disjointWith markup:Violation .
+
+uts50:ExclusiveUseConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "exclusive-use constraint"@en ;
+    skos:definition "A constraint that a character may be shown only in the orientation the property names."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This annex rejects that constraint."@en ;
+    cov:clauseNumber "2-conformance" ;
+    owl:disjointWith uts50:InformativeCharacterProperty .
+
+uts50:markupOverride a uts50:HigherLevelOverride , gufo:AbstractIndividual ;
+    rdfs:label "markup override"@en ;
+    rdfs:comment "An explicit orientation written in markup. It replaces the vo default and is not a violation."@en .
+
+uts50:layoutPreference a uts50:HigherLevelOverride , gufo:AbstractIndividual ;
+    rdfs:label "layout preference"@en ;
+    rdfs:comment "A layout application's preference. It replaces the vo default and is not a violation."@en .

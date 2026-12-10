@@ -1,0 +1,14 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#conformance-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#conformance> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout conformance examples"@en ;
+    rdfs:comment "A markup override and a layout preference are higher-level overrides. Neither is a violation. The assignment file is cited from the spine examples and is not copied here."@en .
+
+uts50:sampleMarkupOverride a uts50:HigherLevelOverride , gufo:AbstractIndividual ;
+    rdfs:label "sample markup override"@en ;
+    rdfs:comment "One explicit orientation in markup. The vo default does not apply to that occurrence."@en .

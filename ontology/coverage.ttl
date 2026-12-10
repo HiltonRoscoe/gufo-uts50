@@ -1,0 +1,69 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Vertical Text Layout clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uts50:Coverage-1-overview-and-scope a cov:ClauseCoverage ;
+    cov:clauseNumber "1-overview-and-scope" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:InformativeCharacterProperty .
+
+uts50:Coverage-2-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "2-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:HigherLevelOverride .
+
+uts50:Coverage-3-1-property-values a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-property-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:VerticalOrientationValue .
+
+uts50:Coverage-3-2-1-grapheme-clusters a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-1-grapheme-clusters" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:OrientationCluster .
+
+uts50:Coverage-3-2-2-squared-katakana-and-ideographic-words a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-2-squared-katakana-and-ideographic-words" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:SquaredWord .
+
+uts50:Coverage-3-2-3-right-to-left-scripts a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-3-right-to-left-scripts" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:RightToLeftLayout .
+
+uts50:Coverage-3-2-4-quotation-marks a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-4-quotation-marks" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:FullwidthQuotationMark .
+
+uts50:Coverage-3-3-vertical-glyphs-in-the-code-charts a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-vertical-glyphs-in-the-code-charts" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:CodeChartReference .
+
+uts50:Coverage-4-glyphs-changes-for-vertical-orientation a cov:ClauseCoverage ;
+    cov:clauseNumber "4-glyphs-changes-for-vertical-orientation" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:DistinctGlyphValue .
+
+uts50:Coverage-5-data-file a cov:ClauseCoverage ;
+    cov:clauseNumber "5-data-file" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "VerticalOrientation.txt for Unicode 18.0.0 maps the coded character set onto the four vo values. OWL 2 DL cannot state that map. The four values are encoded for 3-1-property-values." .
+
+uts50:Coverage-references a cov:ClauseCoverage ;
+    cov:clauseNumber "references" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts50:uax41 .
+
+uts50:Coverage-revision-35 a cov:ClauseCoverage ;
+    cov:clauseNumber "revision-35" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Revision 35 is the change log of this reissue. It names code-point ranges whose vo assignment changed in the Unicode 18.0.0 data file. OWL 2 DL cannot state that assignment table. The values those ranges use are the four values encoded for 3-1-property-values." .

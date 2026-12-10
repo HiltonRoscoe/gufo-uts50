@@ -1,0 +1,34 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#conformance-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Vertical Text Layout conformance questions"@en ;
+    rdfs:comment "An override is not a violation. The property is not an exclusive-use constraint."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-override> a cq:Question ;
+    cq:id "markup-override-is-higher-level" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts50: <https://hiltonroscoe.com/ns/gufo/uts50#>
+        ASK { uts50:sampleMarkupOverride a uts50:HigherLevelOverride . }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-override-disjoint> a cq:Question ;
+    cq:id "override-is-not-a-violation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:HigherLevelOverride ;
+    cq:right markup:Violation .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#cq-exclusive> a cq:Question ;
+    cq:id "informative-property-is-not-exclusive-use" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uts50:InformativeCharacterProperty ;
+    cq:right uts50:ExclusiveUseConstraint .

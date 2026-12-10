@@ -1,0 +1,12 @@
+@prefix uts50: <https://hiltonroscoe.com/ns/gufo/uts50#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts50#orientation-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts50#orientation> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Vertical Text Layout value examples"@en ;
+    rdfs:comment "Tu falls back to the upright chart glyph and is not U. Tr falls back to the rotated chart glyph and is not R. U and R have no fallback."@en .
+
+uts50:transformedUpright uts50:fallsBackTo uts50:upright .
+uts50:transformedRotated uts50:fallsBackTo uts50:rotated .
